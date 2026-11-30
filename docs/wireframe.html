@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:28px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#222}
+h1{font-size:22px;margin:0 0 4px} .sub{color:#666;font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,240px);gap:26px 30px}
+.cap{font-size:12px;font-weight:bold;margin-bottom:6px;text-align:center}
+.ph{width:240px;height:430px;border:2px solid #333;border-radius:20px;background:#fafafa;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.bar{height:30px;background:#ddd;border-radius:4px;font-size:12px;font-weight:bold;display:flex;align-items:center;padding:0 8px}
+.in{height:26px;border:1.5px solid #888;border-radius:4px;font-size:11px;color:#777;display:flex;align-items:center;padding:0 8px;background:#fff}
+.btn{height:28px;background:#555;color:#fff;border-radius:4px;font-size:11px;display:flex;align-items:center;justify-content:center}
+.btn.o{background:#fff;color:#333;border:1.5px solid #555}
+.card{border:1.5px solid #999;border-radius:5px;padding:6px 8px;font-size:11px;background:#fff;line-height:1.5}
+.card small{color:#777;display:block}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.box{height:46px;border:1.5px dashed #999;border-radius:5px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+.box b{font-size:15px}
+.logo{height:70px;width:70px;border:2px solid #555;border-radius:50%;margin:30px auto 10px;display:flex;align-items:center;justify-content:center;font-size:11px}
+.c{text-align:center;font-size:12px}.sp{flex:1}
+.nav{height:34px;border-top:1.5px solid #888;display:flex;justify-content:space-around;align-items:center;font-size:10px;margin:0 -10px -10px;background:#eee}
+.chip{border:1.5px solid #888;border-radius:12px;font-size:10px;padding:2px 8px;background:#fff}
+.fab{align-self:flex-end;width:34px;height:34px;border-radius:50%;background:#555;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.lbl{font-size:10px;color:#555;margin-bottom:-4px}
+</style></head><body>
+<h1>Wireframe PustakaKu</h1><div class="sub">Aplikasi Manajemen Perpustakaan Mini &middot; 12 halaman &middot; low-fidelity</div>
+<div class="grid" id="g"></div>
+<script>
+const nav='<div class="sp"></div><div class="nav"><span>Beranda</span><span>Buku</span><span>Anggota</span><span>Pinjam</span></div>';
+const S=[
+['1. Splash','<div class="sp"></div><div class="logo">LOGO</div><div class="c"><b>PustakaKu</b><br>Perpustakaan Mini</div><div class="sp"></div><div class="c" style="color:#888">memuat...</div>'],
+['2. Login','<div class="logo">LOGO</div><div class="lbl">Username</div><div class="in">username</div><div class="lbl">Password</div><div class="in">&bull;&bull;&bull;&bull;&bull;&bull;</div><div class="btn">MASUK</div><div class="c" style="font-size:11px">Belum punya akun? <u>Daftar</u></div>'],
+['3. Register','<div class="bar">&larr; Daftar Akun</div><div class="lbl">Nama lengkap</div><div class="in">nama</div><div class="lbl">Username</div><div class="in">username</div><div class="lbl">Password</div><div class="in">&bull;&bull;&bull;&bull;&bull;&bull;</div><div class="lbl">Konfirmasi password</div><div class="in">&bull;&bull;&bull;&bull;&bull;&bull;</div><div class="btn">DAFTAR</div>'],
+['4. Dashboard','<div class="bar">Beranda <span style="margin-left:auto;font-weight:normal">Logout</span></div><div class="c" style="text-align:left;font-size:12px">Halo, <b>Petugas</b></div><div class="row"><div class="box"><b>120</b>Total Buku</div><div class="box"><b>45</b>Anggota</div></div><div class="row"><div class="box"><b>12</b>Dipinjam</div><div class="box"><b>3</b>Terlambat</div></div><div class="btn o">+ Peminjaman Baru</div><div class="btn o">Kelola Buku</div><div class="btn o">Kelola Anggota</div>'+nav],
+['5. Daftar Buku','<div class="bar">Daftar Buku</div><div class="in">&#128269; cari judul / penulis...</div><div class="row"><span class="chip">Semua</span><span class="chip">Pemrograman</span><span class="chip">Tersedia</span></div><div class="card"><b>Flutter untuk Pemula</b><small>Budi S. &middot; Stok 3</small></div><div class="card"><b>Basis Data</b><small>Rina A. &middot; Stok 0</small></div><div class="card"><b>Jaringan Komputer</b><small>Dedi K. &middot; Stok 2</small></div><div class="fab">+</div>'+nav],
+['6. Form Buku','<div class="bar">&larr; Tambah / Edit Buku</div><div class="in">Kode buku</div><div class="in">Judul</div><div class="in">Penulis</div><div class="in">Penerbit</div><div class="row"><div class="in">Tahun</div><div class="in">Stok</div></div><div class="in">Kategori &#9662;</div><div class="btn">SIMPAN</div>'],
+['7. Detail Buku','<div class="bar">&larr; Detail Buku</div><div class="box" style="height:90px">Sampul</div><div class="card"><b>Flutter untuk Pemula</b><small>Kode: BK-001 &middot; Pemrograman</small><small>Penulis: Budi S. &middot; 2023</small><small>Stok: 3</small></div><div class="btn">PINJAMKAN</div><div class="row"><div class="btn o">Edit</div><div class="btn o">Hapus</div></div>'],
+['8. Daftar Anggota','<div class="bar">Daftar Anggota</div><div class="in">&#128269; cari nama / NIM...</div><div class="card"><b>Stevani Eka Putri G</b><small>2410631170049 &middot; Informatika</small></div><div class="card"><b>Anggota B</b><small>2410631170050 &middot; Informatika</small></div><div class="card"><b>Anggota C</b><small>2410631170051 &middot; Sistem Informasi</small></div><div class="fab">+</div>'+nav],
+['9. Form Anggota','<div class="bar">&larr; Tambah / Edit Anggota</div><div class="in">NIM</div><div class="in">Nama lengkap</div><div class="in">Program studi</div><div class="in">No. HP</div><div class="btn">SIMPAN</div>'],
+['10. Daftar Peminjaman','<div class="bar">Peminjaman</div><div class="row"><span class="chip">Semua</span><span class="chip">Dipinjam</span><span class="chip">Kembali</span></div><div class="card"><b>Flutter untuk Pemula</b><small>Peminjam: Stevani &middot; Jatuh tempo 05 Des</small><small style="color:#222">Status: DIPINJAM</small></div><div class="card"><b>Basis Data</b><small>Peminjam: Anggota B &middot; Jatuh tempo 01 Des</small><small style="color:#222">Status: TERLAMBAT</small></div><div class="card"><b>Jaringan Komputer</b><small>Dikembalikan 30 Nov</small><small style="color:#222">Status: KEMBALI</small></div><div class="fab">+</div>'+nav],
+['11. Form Peminjaman','<div class="bar">&larr; Peminjaman Baru</div><div class="lbl">Anggota</div><div class="in">Pilih anggota &#9662;</div><div class="lbl">Buku</div><div class="in">Pilih buku (stok &gt; 0) &#9662;</div><div class="lbl">Tanggal pinjam</div><div class="in">28-11-2026</div><div class="lbl">Jatuh tempo (otomatis +7 hari)</div><div class="in" style="background:#eee">05-12-2026</div><div class="btn">PINJAM</div>'],
+['12. Pengembalian & Denda','<div class="bar">&larr; Pengembalian</div><div class="card"><b>Basis Data</b><small>Peminjam: Anggota B</small><small>Pinjam: 24 Nov &middot; Tempo: 01 Des</small></div><div class="lbl">Tanggal kembali</div><div class="in">04-12-2026</div><div class="card" style="border-style:dashed"><small>Terlambat</small><b>3 hari</b><small>Denda (Rp1.000/hari)</small><b>Rp3.000</b></div><div class="btn">KONFIRMASI KEMBALI</div>']
+];
+document.getElementById('g').innerHTML=S.map(s=>`<div><div class="cap">${s[0]}</div><div class="ph">${s[1]}</div></div>`).join('');
+</script></body></html>
