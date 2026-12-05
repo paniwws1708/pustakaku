@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../services/session_service.dart';
+import '../widgets/ui_helpers.dart';
 import 'anggota_page.dart';
 import 'buku_page.dart';
 import 'dashboard_page.dart';
@@ -22,19 +23,24 @@ class _HomeShellState extends State<HomeShell> {
   final _tick = List<int>.filled(4, 0);
   final _titles = const ['Dashboard', 'Buku', 'Anggota', 'Peminjaman'];
 
+  void _selectTab(int i) {
+    setState(() {
+      _index = i;
+      _tick[i]++;
+    });
+  }
+
+  void _refreshAllTabs() {
+    setState(() {
+      for (var i = 0; i < _tick.length; i++) {
+        _tick[i]++;
+      }
+    });
+  }
+
   Future<void> _logout() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Keluar'),
-        content: const Text('Yakin ingin keluar dari akun ini?'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Keluar')),
-        ],
-      ),
-    );
-    if (ok != true) return;
+    final ok = await konfirmasi(context, 'Keluar', 'Yakin ingin keluar dari akun ini?');
+    if (!ok) return;
     await SessionService.clear();
     if (!mounted) return;
     Navigator.pushAndRemoveUntil(
@@ -46,33 +52,63 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    // Anggota memakai tampilan sendiri (katalog, pinjaman saya, profil)
+    // Anggota memakai tampilan sendiri (beranda, katalog, pinjaman saya, profil)
     if (!widget.user.isAdmin) return MemberShell(user: widget.user);
+
     final pages = <Widget>[
-      DashboardPage(key: ValueKey('d${_tick[0]}'), user: widget.user),
+      DashboardPage(
+        key: ValueKey('d${_tick[0]}'),
+        user: widget.user,
+        onSelectTab: _selectTab,
+        onDataChanged: _refreshAllTabs,
+      ),
       BukuPage(key: ValueKey('b${_tick[1]}')),
       AnggotaPage(key: ValueKey('a${_tick[2]}')),
       PinjamPage(key: ValueKey('p${_tick[3]}')),
     ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_index]),
         actions: [
-          IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout), onPressed: _logout),
+          IconButton(
+            tooltip: 'Keluar',
+            icon: const Icon(Icons.logout_rounded),
+            onPressed: _logout,
+          ),
         ],
       ),
-      body: IndexedStack(index: _index, children: pages),
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: KeyedSubtree(
+          key: ValueKey('tab-$_index-${_tick[_index]}'),
+          child: pages[_index],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() {
-          _index = i;
-          _tick[i]++;
-        }),
+        onDestinationSelected: _selectTab,
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.dashboard), label: 'Dashboard'),
-          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Buku'),
-          NavigationDestination(icon: Icon(Icons.people), label: 'Anggota'),
-          NavigationDestination(icon: Icon(Icons.swap_horiz), label: 'Pinjam'),
+          NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: 'Buku',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
+            label: 'Anggota',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.swap_horiz_outlined),
+            selectedIcon: Icon(Icons.swap_horiz),
+            label: 'Pinjam',
+          ),
         ],
       ),
     );
